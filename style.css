@@ -1,0 +1,227 @@
+:root {
+    --bg-dark: #0a0a0f;
+    --card-bg: #13131a;
+    --primary-purple: #9d4edd;
+    --neon-glow: 0 0 15px rgba(157, 78, 221, 0.4);
+    --text-main: #e0e0e0;
+    --text-muted: #6c6c80;
+    
+    --prio-high: #ff4757;
+    --prio-med: #ffa502;
+    --prio-low: #2ed573;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: radial-gradient(circle at 50% 0%, #1a1025 0%, var(--bg-dark) 70%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-main);
+}
+
+.todo-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 500px;
+    border-radius: 16px;
+    border: 1px solid rgba(157, 78, 221, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--neon-glow);
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 15px;
+}
+
+header h1 {
+    font-size: 24px;
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary-purple);
+}
+
+header h1 i {
+    color: var(--primary-purple);
+}
+
+#task-stats {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Ввід даних */
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#task-input, #priority-select {
+    background: #1a1a24;
+    border: 1px solid #2a2a35;
+    color: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+#task-input {
+    flex: 1;
+}
+
+#task-input:focus, #priority-select:focus {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 8px rgba(157, 78, 221, 0.3);
+}
+
+#add-btn {
+    background: var(--primary-purple);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    width: 45px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+#add-btn:hover {
+    background: #b15eff;
+    box-shadow: var(--neon-glow);
+}
+
+/* Фільтри */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid #2a2a35;
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: rgba(157, 78, 221, 0.1);
+    color: var(--primary-purple);
+    border-color: var(--primary-purple);
+}
+
+/* Список */
+ul {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+ul::-webkit-scrollbar {
+    width: 6px;
+}
+ul::-webkit-scrollbar-thumb {
+    background: #2a2a35;
+    border-radius: 10px;
+}
+
+li {
+    background: #1a1a24;
+    border: 1px solid #2a2a35;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s;
+}
+
+li:hover {
+    transform: translateX(5px);
+    border-color: rgba(157, 78, 221, 0.4);
+}
+
+.priority-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.prio-high { background: var(--prio-high); box-shadow: 0 0 8px var(--prio-high); }
+.prio-medium { background: var(--prio-med); box-shadow: 0 0 8px var(--prio-med); }
+.prio-low { background: var(--prio-low); box-shadow: 0 0 8px var(--prio-low); }
+
+.task-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-text {
+    font-size: 15px;
+    word-break: break-all;
+}
+
+/* Виконані завдання */
+li.completed {
+    opacity: 0.6;
+}
+li.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* Кнопки дій */
+.actions button {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 5px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.actions .btn-edit:hover { color: #3498db; }
+.actions .btn-complete:hover { color: #2ecc71; }
+.actions .btn-delete:hover { color: var(--prio-high); }
+
+/* Підвал */
+.footer-actions {
+    margin-top: 20px;
+    text-align: right;
+}
+
+#clear-completed {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+#clear-completed:hover {
+    color: var(--prio-high);
+}
